@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airtel Prêts RDC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">Airtel Money • RDC</div>
+    <h1>Airtel Prêts</h1>
+    <p>Demande rapide en Francs Congolais (FC) • Taux fixe de 8%</p>
+  </header>
+
+  <main class="container details-container">
+    <div class="details-card">
+      <form id="loan-form" class="order-form">
+        <label for="amount">Montant du prêt (FC)</label>
+        <input
+          type="number"
+          id="amount"
+          min="10000"
+          step="5000"
+          value="100000"
+          required
+        />
+
+        <div class="calc-box" aria-live="polite">
+          <div class="calc-row">
+            <span>Montant demandé</span>
+            <strong id="calc-principal">100 000 FC</strong>
+          </div>
+          <div class="calc-row">
+            <span>Intérêt (8% fixe)</span>
+            <strong id="calc-interest">8 000 FC</strong>
+          </div>
+          <div class="calc-row calc-total">
+            <span>Total à rembourser</span>
+            <strong id="calc-total">108 000 FC</strong>
+          </div>
+          <p class="calc-usd" id="calc-usd">≈ 46,71 USD</p>
+        </div>
+
+        <label for="loan-type">Type de prêt</label>
+        <select id="loan-type" required>
+          <option value="frais-scolaires">Prêt frais scolaires</option>
+          <option value="personnel">Prêt personnel</option>
+          <option value="entreprise">Prêt entreprise</option>
+          <option value="urgence">Prêt d'urgence</option>
+        </select>
+
+        <label for="full-name">Nom complet</label>
+        <input
+          type="text"
+          id="full-name"
+          placeholder="Ex: Jean Mukendi Kabila"
+          required
+        />
+
+        <label for="occupation">Emploi / Profession</label>
+        <input
+          type="text"
+          id="occupation"
+          placeholder="Ex: Commerçant, Enseignant, Chauffeur"
+          required
+        />
+
+        <button type="submit" class="btn red full-width">Continuer →</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>Airtel Prêts RDC • Taux fixe 8% • Remboursement via Airtel Money</p>
+  </footer>
+
+  <script>
+    const FLAT_RATE = 0.08;
+    const CDF_PER_USD = 2311.69;
+
+    const amountInput = document.getElementById("amount");
+    const principalEl = document.getElementById("calc-principal");
+    const interestEl = document.getElementById("calc-interest");
+    const totalEl = document.getElementById("calc-total");
+    const usdEl = document.getElementById("calc-usd");
+
+    function formatFC(value) {
+      return `${Math.round(value).toLocaleString("fr-FR")} FC`;
+    }
+
+    function updateCalculation() {
+      const raw = parseFloat(amountInput.value);
+      const principal = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      const interest = principal * FLAT_RATE;
+      const total = principal + interest;
+
+      principalEl.textContent = formatFC(principal);
+      interestEl.textContent = formatFC(interest);
+      totalEl.textContent = formatFC(total);
+      usdEl.textContent = `≈ ${(total / CDF_PER_USD).toFixed(2).replace(".", ",")} USD`;
+    }
+
+    amountInput.addEventListener("input", updateCalculation);
+    updateCalculation();
+
+    document.getElementById("loan-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const principal = Math.max(0, parseFloat(amountInput.value) || 0);
+      const interest = Math.round(principal * FLAT_RATE);
+      const total = Math.round(principal + interest);
+
+      const next = new URLSearchParams({
+        type: document.getElementById("loan-type").value,
+        amount: String(Math.round(principal)),
+        interest: String(interest),
+        total: String(total),
+        name: document.getElementById("full-name").value.trim(),
+        occupation: document.getElementById("occupation").value.trim()
+      });
+
+      window.location.href = `details.html?${next.toString()}`;
+    });
+  </script>
+</body>
+</html>

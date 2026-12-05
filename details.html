@@ -1,70 +1,82 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Confirmation du Prêt – Airtel RDC</title>
+  <title>Loan Confirmation – Airtel DRC</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero small">
-    <a href="index.html" class="back-link">← Modifier la demande</a>
-    <h1>Résumé de votre prêt</h1>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
+    </div>
+    <a id="back-home" href="index.html" class="back-link">← Edit application</a>
+    <h1 id="hero-title">Your loan summary</h1>
   </header>
 
   <main class="container details-container">
     <div class="details-card">
-      <span id="loan-badge" class="badge">Prêt</span>
+      <span id="loan-badge" class="badge">Loan</span>
       <h2 id="loan-total">0 FC</h2>
       <p id="loan-breakdown" class="validity"></p>
       <p id="applicant-info" class="description"></p>
 
       <form id="order-form" class="order-form">
-        <label for="phone">Numéro Airtel Money RDC (+243)</label>
-        <input type="tel" id="phone" placeholder="Ex: +243 990 000 000" required />
+        <label for="phone" id="phone-label">Airtel Money DRC number (+243)</label>
+        <input type="tel" id="phone" placeholder="e.g. +243 990 000 000" required />
 
-        <button type="submit" class="btn red full-width">Recevoir le code SMS →</button>
+        <button type="submit" class="btn red full-width" id="submit-btn">Get SMS code →</button>
       </form>
     </div>
   </main>
 
   <footer>
-    <p>Airtel Prêts RDC • Taux fixe 8% • Remboursement via Airtel Money</p>
+    <p id="footer-text">Airtel Loans DRC • 8% flat rate • Repayment via Airtel Money</p>
   </footer>
 
+  <script src="lang.js"></script>
   <script>
-    const loanLabels = {
-      "frais-scolaires": "Prêt frais scolaires",
-      "personnel": "Prêt personnel",
-      "entreprise": "Prêt entreprise",
-      "urgence": "Prêt d'urgence"
-    };
-
     const params = new URLSearchParams(window.location.search);
     const type = params.get("type") || "personnel";
     const amount = Number(params.get("amount")) || 0;
     const interest = Number(params.get("interest")) || Math.round(amount * 0.08);
     const total = Number(params.get("total")) || amount + interest;
-    const name = params.get("name") || "Demandeur";
-    const occupation = params.get("occupation") || "Non précisé";
+    const rawName = params.get("name") || "";
+    const rawOccupation = params.get("occupation") || "";
 
-    const fmt = (n) => `${Math.round(n).toLocaleString("fr-FR")} FC`;
+    function applyLang(lang) {
+      const t = TRANSLATIONS[lang];
+      const p = t.details;
+      document.title = p.pageTitle;
+      document.getElementById("back-home").textContent = p.back;
+      document.getElementById("back-home").href = `index.html?lang=${lang}`;
+      document.getElementById("hero-title").textContent = p.heading;
+      document.getElementById("loan-badge").textContent = t.loanLabels[type] || t.loanLabels.personnel;
+      document.getElementById("loan-total").textContent = formatFC(total, lang);
+      document.getElementById("loan-breakdown").textContent =
+        p.breakdown(formatFC(amount, lang), formatFC(interest, lang));
+      document.getElementById("applicant-info").textContent =
+        `${rawName || p.defaultName} • ${rawOccupation || p.defaultOccupation}`;
+      document.getElementById("phone-label").textContent = p.phoneLabel;
+      document.getElementById("phone").placeholder = p.phonePlaceholder;
+      document.getElementById("submit-btn").textContent = p.submitBtn;
+      document.getElementById("footer-text").textContent = t.footer;
+    }
 
-    document.getElementById("loan-badge").textContent = loanLabels[type] || loanLabels.personnel;
-    document.getElementById("loan-total").textContent = fmt(total);
-    document.getElementById("loan-breakdown").textContent =
-      `Principal : ${fmt(amount)} + Intérêt 8% : ${fmt(interest)}`;
-    document.getElementById("applicant-info").textContent = `${name} • ${occupation}`;
+    const getLang = mountLangSwitcher(applyLang);
 
     document.getElementById("order-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const next = new URLSearchParams({
+        lang: getLang(),
         type,
         amount: String(amount),
         interest: String(interest),
         total: String(total),
-        name,
-        occupation,
+        name: rawName,
+        occupation: rawOccupation,
         phone: document.getElementById("phone").value.trim()
       });
       window.location.href = `verify.html?${next.toString()}`;

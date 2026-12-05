@@ -1,64 +1,83 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vérification SMS – Airtel Prêts RDC</title>
+  <title>SMS Verification – Airtel Loans DRC</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero small">
-    <a id="back-details" href="details.html" class="back-link">← Retour au résumé</a>
-    <h1>Vérification par SMS</h1>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
+    </div>
+    <a id="back-details" href="details.html" class="back-link">← Back to summary</a>
+    <h1 id="hero-title">SMS Verification</h1>
   </header>
 
   <main class="container details-container">
     <div class="details-card">
-      <span id="verify-plan" class="badge">Prêt</span>
-      <h2>Code de vérification</h2>
+      <span id="verify-plan" class="badge">Loan</span>
+      <h2 id="card-title">Verification code</h2>
       <p class="description">
-        Entrez le code à 4 chiffres reçu par SMS au
-        <strong id="verify-phone">+243 ...</strong>.
+        <span id="desc-before">Enter the 4-digit code sent by SMS to </span><strong id="verify-phone">+243 ...</strong><span id="desc-after">.</span>
       </p>
 
       <form id="verify-form" class="order-form">
-        <div class="otp-row" role="group" aria-label="Code SMS à 4 chiffres">
-          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Chiffre 1" required />
-          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 2" required />
-          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 3" required />
-          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 4" required />
+        <div class="otp-row" role="group" aria-label="4-digit SMS code">
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" required />
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required />
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required />
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required />
         </div>
 
-        <button type="submit" class="btn red full-width">Confirmer le code</button>
+        <button type="submit" class="btn red full-width" id="submit-btn">Confirm code</button>
       </form>
 
-      <button type="button" id="resend-btn" class="link-btn">Renvoyer le code</button>
+      <button type="button" id="resend-btn" class="link-btn">Resend code</button>
       <p id="verify-msg" class="hidden"></p>
     </div>
   </main>
 
   <footer>
-    <p>Airtel Prêts RDC • Taux fixe 8% • Remboursement via Airtel Money</p>
+    <p id="footer-text">Airtel Loans DRC • 8% flat rate • Repayment via Airtel Money</p>
   </footer>
 
+  <script src="lang.js"></script>
   <script>
-    const loanLabels = {
-      "frais-scolaires": "Prêt frais scolaires",
-      "personnel": "Prêt personnel",
-      "entreprise": "Prêt entreprise",
-      "urgence": "Prêt d'urgence"
-    };
-
     const params = new URLSearchParams(window.location.search);
     const type = params.get("type") || "personnel";
     const total = Number(params.get("total")) || 0;
-    const name = params.get("name") || "Demandeur";
+    const rawName = params.get("name") || "";
     const phone = params.get("phone") || "+243";
-    const label = `${loanLabels[type] || loanLabels.personnel} • ${total.toLocaleString("fr-FR")} FC`;
 
-    document.getElementById("verify-plan").textContent = label;
-    document.getElementById("verify-phone").textContent = phone;
-    document.getElementById("back-details").href = `details.html?${params.toString()}`;
+    function currentLabel(lang) {
+      const t = TRANSLATIONS[lang];
+      return `${t.loanLabels[type] || t.loanLabels.personnel} • ${formatFC(total, lang)}`;
+    }
+
+    function applyLang(lang) {
+      const t = TRANSLATIONS[lang];
+      const p = t.verify;
+      document.title = p.pageTitle;
+      document.getElementById("back-details").textContent = p.back;
+      const backParams = new URLSearchParams(params);
+      backParams.set("lang", lang);
+      document.getElementById("back-details").href = `details.html?${backParams.toString()}`;
+
+      document.getElementById("hero-title").textContent = p.heading;
+      document.getElementById("verify-plan").textContent = currentLabel(lang);
+      document.getElementById("card-title").textContent = p.cardTitle;
+      document.getElementById("desc-before").textContent = p.descBefore;
+      document.getElementById("verify-phone").textContent = phone;
+      document.getElementById("desc-after").textContent = p.descAfter;
+      document.getElementById("submit-btn").textContent = p.submitBtn;
+      document.getElementById("resend-btn").textContent = p.resendBtn;
+      document.getElementById("footer-text").textContent = t.footer;
+    }
+
+    const getLang = mountLangSwitcher(applyLang);
 
     const boxes = Array.from(document.querySelectorAll(".otp-box"));
     boxes[0].focus();
@@ -93,12 +112,15 @@
       e.preventDefault();
       const code = boxes.map((b) => b.value).join("");
       if (code.length < 4) return;
-      msg.textContent = `Code (${code}) validé pour ${name} — ${label} sur ${phone}.`;
+      const lang = getLang();
+      const p = TRANSLATIONS[lang].verify;
+      msg.textContent = p.confirmed(code, rawName || p.defaultName, currentLabel(lang), phone);
       msg.classList.remove("hidden");
     });
 
     document.getElementById("resend-btn").addEventListener("click", () => {
-      msg.textContent = `Nouveau code SMS envoyé au ${phone}.`;
+      const lang = getLang();
+      msg.textContent = TRANSLATIONS[lang].verify.resent(phone);
       msg.classList.remove("hidden");
     });
   </script>

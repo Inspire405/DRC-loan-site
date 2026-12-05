@@ -1,80 +1,68 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Airtel Prêts RDC</title>
+  <title>Airtel Loans DRC</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero">
-    <div class="badge">Airtel Money • RDC</div>
-    <h1>Airtel Prêts</h1>
-    <p>Demande rapide en Francs Congolais (FC) • Taux fixe de 8%</p>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
+    </div>
+    <div class="badge" id="hero-badge">Airtel Money • DRC</div>
+    <h1 id="hero-title">Airtel Loans</h1>
+    <p id="hero-subtitle">Fast application in Congolese Francs (FC) • 8% flat rate</p>
   </header>
 
   <main class="container details-container">
     <div class="details-card">
       <form id="loan-form" class="order-form">
-        <label for="amount">Montant du prêt (FC)</label>
-        <input
-          type="number"
-          id="amount"
-          min="10000"
-          step="5000"
-          value="100000"
-          required
-        />
+        <label for="amount" id="amount-label">Loan amount (FC)</label>
+        <input type="number" id="amount" min="10000" step="5000" value="100000" required />
 
         <div class="calc-box" aria-live="polite">
           <div class="calc-row">
-            <span>Montant demandé</span>
-            <strong id="calc-principal">100 000 FC</strong>
+            <span id="principal-label">Requested amount</span>
+            <strong id="calc-principal">100,000 FC</strong>
           </div>
           <div class="calc-row">
-            <span>Intérêt (8% fixe)</span>
-            <strong id="calc-interest">8 000 FC</strong>
+            <span id="interest-label">Interest (8% flat)</span>
+            <strong id="calc-interest">8,000 FC</strong>
           </div>
           <div class="calc-row calc-total">
-            <span>Total à rembourser</span>
-            <strong id="calc-total">108 000 FC</strong>
+            <span id="total-label">Total to repay</span>
+            <strong id="calc-total">108,000 FC</strong>
           </div>
-          <p class="calc-usd" id="calc-usd">≈ 46,71 USD</p>
+          <p class="calc-usd" id="calc-usd">≈ 46.72 USD</p>
         </div>
 
-        <label for="loan-type">Type de prêt</label>
+        <label for="loan-type" id="loan-type-label">Loan type</label>
         <select id="loan-type" required>
-          <option value="frais-scolaires">Prêt frais scolaires</option>
-          <option value="personnel">Prêt personnel</option>
-          <option value="entreprise">Prêt entreprise</option>
-          <option value="urgence">Prêt d'urgence</option>
+          <option value="frais-scolaires">School fees loan</option>
+          <option value="personnel">Personal loan</option>
+          <option value="entreprise">Business loan</option>
+          <option value="urgence">Emergency loan</option>
         </select>
 
-        <label for="full-name">Nom complet</label>
-        <input
-          type="text"
-          id="full-name"
-          placeholder="Ex: Jean Mukendi Kabila"
-          required
-        />
+        <label for="full-name" id="full-name-label">Full name</label>
+        <input type="text" id="full-name" placeholder="e.g. Jean Mukendi Kabila" required />
 
-        <label for="occupation">Emploi / Profession</label>
-        <input
-          type="text"
-          id="occupation"
-          placeholder="Ex: Commerçant, Enseignant, Chauffeur"
-          required
-        />
+        <label for="occupation" id="occupation-label">Job / Occupation</label>
+        <input type="text" id="occupation" placeholder="e.g. Trader, Teacher, Driver" required />
 
-        <button type="submit" class="btn red full-width">Continuer →</button>
+        <button type="submit" class="btn red full-width" id="submit-btn">Continue →</button>
       </form>
     </div>
   </main>
 
   <footer>
-    <p>Airtel Prêts RDC • Taux fixe 8% • Remboursement via Airtel Money</p>
+    <p id="footer-text">Airtel Loans DRC • 8% flat rate • Repayment via Airtel Money</p>
   </footer>
 
+  <script src="lang.js"></script>
   <script>
     const FLAT_RATE = 0.08;
     const CDF_PER_USD = 2311.69;
@@ -85,24 +73,47 @@
     const totalEl = document.getElementById("calc-total");
     const usdEl = document.getElementById("calc-usd");
 
-    function formatFC(value) {
-      return `${Math.round(value).toLocaleString("fr-FR")} FC`;
-    }
-
-    function updateCalculation() {
+    function updateCalculation(lang) {
       const raw = parseFloat(amountInput.value);
       const principal = Number.isFinite(raw) && raw > 0 ? raw : 0;
       const interest = principal * FLAT_RATE;
       const total = principal + interest;
+      const usd = (total / CDF_PER_USD).toFixed(2);
 
-      principalEl.textContent = formatFC(principal);
-      interestEl.textContent = formatFC(interest);
-      totalEl.textContent = formatFC(total);
-      usdEl.textContent = `≈ ${(total / CDF_PER_USD).toFixed(2).replace(".", ",")} USD`;
+      principalEl.textContent = formatFC(principal, lang);
+      interestEl.textContent = formatFC(interest, lang);
+      totalEl.textContent = formatFC(total, lang);
+      usdEl.textContent = `≈ ${lang === "fr" ? usd.replace(".", ",") : usd} USD`;
     }
 
-    amountInput.addEventListener("input", updateCalculation);
-    updateCalculation();
+    function applyLang(lang) {
+      const t = TRANSLATIONS[lang];
+      const p = t.index;
+      document.title = p.pageTitle;
+      document.getElementById("hero-badge").textContent = p.badge;
+      document.getElementById("hero-title").textContent = p.heading;
+      document.getElementById("hero-subtitle").textContent = p.subtitle;
+      document.getElementById("amount-label").textContent = p.amountLabel;
+      document.getElementById("principal-label").textContent = p.principalLabel;
+      document.getElementById("interest-label").textContent = p.interestLabel;
+      document.getElementById("total-label").textContent = p.totalLabel;
+      document.getElementById("loan-type-label").textContent = p.loanTypeLabel;
+      document.getElementById("full-name-label").textContent = p.fullNameLabel;
+      document.getElementById("full-name").placeholder = p.fullNamePlaceholder;
+      document.getElementById("occupation-label").textContent = p.occupationLabel;
+      document.getElementById("occupation").placeholder = p.occupationPlaceholder;
+      document.getElementById("submit-btn").textContent = p.submitBtn;
+      document.getElementById("footer-text").textContent = t.footer;
+
+      Array.from(document.getElementById("loan-type").options).forEach((opt) => {
+        opt.textContent = t.loanLabels[opt.value] || opt.textContent;
+      });
+
+      updateCalculation(lang);
+    }
+
+    const getLang = mountLangSwitcher(applyLang);
+    amountInput.addEventListener("input", () => updateCalculation(getLang()));
 
     document.getElementById("loan-form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -111,6 +122,7 @@
       const total = Math.round(principal + interest);
 
       const next = new URLSearchParams({
+        lang: getLang(),
         type: document.getElementById("loan-type").value,
         amount: String(Math.round(principal)),
         interest: String(interest),

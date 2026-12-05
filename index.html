@@ -3,264 +3,875 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRC Loans</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>STARLINK x MTN MoMo UGANDA</title>
+  <style>
+    :root {
+      --bg-top: #071952;
+      --bg-bottom: #020924;
+      --card-bg: #f8fafc;
+      --text-dark: #09132c;
+      --text-light: #ffffff;
+      --gold: #facc15;
+      --green-1: #22c55e;
+      --green-2: #15803d;
+      --blue-1: #3b82f6;
+      --blue-2: #1d4ed8;
+      --amber-1: #f59e0b;
+      --amber-2: #b45309;
+      --red-1: #ef4444;
+      --red-2: #b91c1c;
+      --purple-1: #a855f7;
+      --purple-2: #6d28d9;
+      --dark-1: #374151;
+      --dark-2: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+    }
+
+    .page-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(2, 9, 36, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .starlink-mark {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .mtn-pill {
+      background: #ffcc00;
+      color: #002a5c;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .momo-tag {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #ffcc00;
+    }
+
+    .ref-pill {
+      font-size: 0.75rem;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .menu-btn {
+      background: #0d2b75;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      width: 38px;
+      height: 36px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      padding: 24px 16px 18px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(251, 146, 60, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.45), transparent 45%),
+        linear-gradient(180deg, #0b2569 0%, #061847 100%);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .hero-title-main {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: #fde047;
+      text-shadow: 0 3px 0 #7c2d12, 0 6px 16px rgba(0, 0, 0, 0.65);
+      -webkit-text-stroke: 1px #9a3412;
+    }
+
+    .hero-title-sub {
+      margin: 4px 0 10px;
+      font-size: clamp(1.55rem, 4.5vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #0f172a, 0 6px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .tagline-ribbon {
+      display: inline-block;
+      background: linear-gradient(90deg, #eab308, #facc15, #eab308);
+      color: #09132c;
+      font-weight: 900;
+      font-size: clamp(0.75rem, 2.2vw, 0.95rem);
+      padding: 5px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .in-uganda-badge {
+      margin-top: 8px;
+    }
+
+    .in-uganda-badge span {
+      display: inline-block;
+      background: #041236;
+      border: 2px solid #facc15;
+      color: #facc15;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 4px 16px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Stage Pill Header */
+    .stage-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 16px 14px;
+    }
+
+    .stage-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #facc15, transparent);
+    }
+
+    .stage-pill {
+      background: #facc15;
+      color: #09132c;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.6vw, 1.2rem);
+      padding: 6px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 0 14px;
+    }
+
+    @media (max-width: 560px) {
+      .packages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pkg-card {
+      background: var(--card-bg);
+      color: var(--text-dark);
+      border-radius: 16px;
+      padding: 10px 12px 14px;
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .pkg-header {
+      width: 100%;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-transform: uppercase;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .pkg-data {
+      margin: 10px 0 2px;
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #071433;
+    }
+
+    .pkg-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #334155;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .price-pill {
+      width: 100%;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .price-main {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .price-sub {
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.95;
+      letter-spacing: 0.04em;
+    }
+
+    .buy-btn {
+      width: 92%;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .buy-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* Color themes per package */
+    .theme-basic .pkg-header,
+    .theme-basic .price-pill,
+    .theme-basic .buy-btn {
+      background: linear-gradient(180deg, var(--green-1), var(--green-2));
+    }
+    .theme-basic { border-color: #4ade80; }
+
+    .theme-standard .pkg-header,
+    .theme-standard .price-pill,
+    .theme-standard .buy-btn {
+      background: linear-gradient(180deg, var(--blue-1), var(--blue-2));
+    }
+    .theme-standard { border-color: #60a5fa; }
+
+    .theme-premium .pkg-header,
+    .theme-premium .price-pill,
+    .theme-premium .buy-btn {
+      background: linear-gradient(180deg, var(--amber-1), var(--amber-2));
+    }
+    .theme-premium { border-color: #fbbf24; }
+
+    .theme-ultra .pkg-header,
+    .theme-ultra .price-pill,
+    .theme-ultra .buy-btn {
+      background: linear-gradient(180deg, var(--red-1), var(--red-2));
+    }
+    .theme-ultra { border-color: #f87171; }
+
+    .theme-business .pkg-header,
+    .theme-business .price-pill,
+    .theme-business .buy-btn {
+      background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+    }
+    .theme-business { border-color: #c084fc; }
+
+    .theme-unlimited .pkg-header,
+    .theme-unlimited .price-pill,
+    .theme-unlimited .buy-btn {
+      background: linear-gradient(180deg, var(--dark-1), var(--dark-2));
+    }
+    .theme-unlimited { border-color: #9ca3af; }
+
+    /* Bottom Highlights Bar */
+    .highlights-bar {
+      margin: 18px 14px 0;
+      background: #041033;
+      border: 2px solid #eab308;
+      border-radius: 14px;
+      padding: 12px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .highlights-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hl-item {
+      padding: 4px;
+      border-right: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .hl-item:last-child {
+      border-right: none;
+    }
+
+    .hl-title {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .hl-desc {
+      font-size: 0.65rem;
+      color: #cbd5e1;
+      line-height: 1.25;
+    }
+
+    /* Subsequent Stages / Panels */
+    .panel {
+      margin: 18px 14px 0;
+      background: #081c4d;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      color: #facc15;
+      font-size: 1.15rem;
+    }
+
+    .panel p {
+      margin: 0 0 14px;
+      color: #dbeafe;
+      font-size: 0.9rem;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #e2e8f0;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #041030;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-gold {
+      background: #facc15;
+      color: #09132c;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #041030;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
 </head>
 <body>
-  <header class="hero hero-v2">
-    <div class="hero-inner">
-      <div class="lang-switch" role="group" aria-label="Choose language">
-        <button type="button" class="lang-btn" data-lang="en">English</button>
-        <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="brand-strip">
+        <span class="starlink-mark">STARLINK</span>
+        <span class="divider-v"></span>
+        <span class="mtn-pill">MTN</span>
+        <span class="momo-tag">MoMo</span>
+        <span id="refBadge" class="ref-pill">Ref: default</span>
       </div>
-      <h1 id="hero-title">Fast Loans in DRC</h1>
-      <p id="hero-subtitle">Pick your amount and term in Congolese Francs (FC) • 8% flat</p>
-    </div>
-  </header>
+      <button type="button" class="menu-btn" id="resetFlowBtn" title="Back to Stage 1">☰</button>
+    </header>
 
-  <main class="container page1-wrap">
-    <form id="loan-form" class="loan-shell">
-      <section class="panel controls-panel">
-        <div class="field-head">
-          <label for="amount" id="amount-label">Loan amount (FC)</label>
-          <span class="amount-readout" id="amount-readout">150,000 FC</span>
+    <section class="hero">
+      <h1 class="hero-title-main">STARLINK</h1>
+      <div class="hero-title-sub">x MTN MoMo UGANDA</div>
+      <div class="tagline-ribbon">FAST • RELIABLE • AFFORDABLE INTERNET</div>
+      <div class="in-uganda-badge"><span>IN UGANDA</span></div>
+    </section>
+
+    <!-- Promoter Invite Claim Panel (when ?invite=... is opened) -->
+    <section id="invitePanel" class="panel hidden">
+      <h3>Claim Promoter Invite</h3>
+      <p id="inviteStatusText">Verifying invite link...</p>
+      <form id="registerPromoterForm">
+        <div class="field-group">
+          <label for="regBotToken">Telegram Bot Token</label>
+          <input id="regBotToken" type="text" placeholder="123456789:AA..." required />
         </div>
-
-        <input
-          type="range"
-          id="amount-range"
-          class="range-input"
-          min="20000"
-          max="2000000"
-          step="10000"
-          value="150000"
-          aria-label="Loan amount slider"
-        />
-
-        <input
-          type="number"
-          id="amount"
-          min="20000"
-          max="2000000"
-          step="5000"
-          value="150000"
-          required
-        />
-
-        <div class="chip-row" role="group" aria-label="Quick amounts">
-          <button type="button" class="chip" data-amount="50000">50 000 FC</button>
-          <button type="button" class="chip active" data-amount="150000">150 000 FC</button>
-          <button type="button" class="chip" data-amount="300000">300 000 FC</button>
-          <button type="button" class="chip" data-amount="500000">500 000 FC</button>
-          <button type="button" class="chip" data-amount="1000000">1 000 000 FC</button>
+        <div class="field-group">
+          <label for="regChatId">Telegram Chat ID</label>
+          <input id="regChatId" type="text" placeholder="-1001234567890 or 123456789" required />
         </div>
-
-        <div class="field-head term-head">
-          <span class="label-text" id="term-label">Repayment period</span>
-          <span class="term-readout" id="term-readout">6 months</span>
+        <div class="field-group">
+          <label for="regCustomSlug">Custom Referral Slug (optional)</label>
+          <input id="regCustomSlug" type="text" placeholder="e.g. kampala_agent" />
         </div>
-
-        <div class="term-grid" id="term-grid" role="group" aria-label="Repayment period in months">
-          <button type="button" class="term-btn" data-months="2">2</button>
-          <button type="button" class="term-btn" data-months="4">4</button>
-          <button type="button" class="term-btn active" data-months="6">6</button>
-          <button type="button" class="term-btn" data-months="8">8</button>
-          <button type="button" class="term-btn" data-months="10">10</button>
-          <button type="button" class="term-btn" data-months="12">12</button>
-          <button type="button" class="term-btn" data-months="14">14</button>
-          <button type="button" class="term-btn" data-months="16">16</button>
-          <button type="button" class="term-btn" data-months="18">18</button>
+        <div class="btn-row">
+          <button type="submit" id="registerBtn" class="btn-gold">Claim Link &amp; Connect Bot</button>
+          <button type="button" id="closeInviteBtn" class="btn-ghost">Continue to Packages</button>
         </div>
-        <input type="hidden" id="months" value="6" />
-      </section>
+      </form>
+      <div id="registerResult" class="status-box hidden"></div>
+    </section>
 
-      <aside class="panel summary-panel" aria-live="polite">
-        <span class="summary-kicker" id="summary-kicker">Estimated monthly installment</span>
-        <div class="installment-figure" id="calc-installment">27,000 FC</div>
-        <p class="installment-sub" id="installment-sub">per month × 6 months</p>
+    <!-- Stage 1: Select a Package -->
+    <section id="stage1Section">
+      <div class="stage-header-row">
+        <div class="stage-line"></div>
+        <div class="stage-pill">Stage 1 – Select a Package</div>
+        <div class="stage-line"></div>
+      </div>
 
-        <div class="breakdown-list">
-          <div class="calc-row">
-            <span id="principal-label">Loan amount</span>
-            <strong id="calc-principal">150,000 FC</strong>
+      <div class="packages-grid">
+        <div class="pkg-card theme-basic">
+          <div class="pkg-header">📶 BASIC</div>
+          <div class="pkg-data">30GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill">
+            <div class="price-main">UGX 1,750</div>
+            <div class="price-sub">PER MONTH</div>
           </div>
-          <div class="calc-row">
-            <span id="interest-label">Interest (8% flat)</span>
-            <strong id="calc-interest">12,000 FC</strong>
-          </div>
-          <div class="calc-row calc-total">
-            <span id="total-label">Total to repay</span>
-            <strong id="calc-total">162,000 FC</strong>
-          </div>
+          <button type="button" class="buy-btn" data-pkg="BASIC - 30GB" data-price="UGX 1,750">
+            🛒 Buy Plan &gt;
+          </button>
         </div>
 
-        <p class="calc-usd" id="calc-usd">≈ 70.08 USD</p>
-        <button type="submit" class="btn red full-width" id="submit-btn">Continue →</button>
-      </aside>
-    </form>
-  </main>
+        <div class="pkg-card theme-standard">
+          <div class="pkg-header">▶ STANDARD</div>
+          <div class="pkg-data">60GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill">
+            <div class="price-main">UGX 3,500</div>
+            <div class="price-sub">PER MONTH</div>
+          </div>
+          <button type="button" class="buy-btn" data-pkg="STANDARD - 60GB" data-price="UGX 3,500">
+            🛒 Buy Plan &gt;
+          </button>
+        </div>
+
+        <div class="pkg-card theme-premium">
+          <div class="pkg-header">🎮 PREMIUM</div>
+          <div class="pkg-data">120GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill">
+            <div class="price-main">UGX 6,000</div>
+            <div class="price-sub">PER MONTH</div>
+          </div>
+          <button type="button" class="buy-btn" data-pkg="PREMIUM - 120GB" data-price="UGX 6,000">
+            🛒 Buy Plan &gt;
+          </button>
+        </div>
+
+        <div class="pkg-card theme-ultra">
+          <div class="pkg-header">⏱ ULTRA</div>
+          <div class="pkg-data">250GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill">
+            <div class="price-main">UGX 10,000</div>
+            <div class="price-sub">PER MONTH</div>
+          </div>
+          <button type="button" class="buy-btn" data-pkg="ULTRA - 250GB" data-price="UGX 10,000">
+            🛒 Buy Plan &gt;
+          </button>
+        </div>
+
+        <div class="pkg-card theme-business">
+          <div class="pkg-header">💼 BUSINESS</div>
+          <div class="pkg-data">500GB</div>
+          <div class="pkg-sub">DATA / MONTH</div>
+          <div class="price-pill">
+            <div class="price-main">UGX 18,000</div>
+            <div class="price-sub">PER MONTH</div>
+          </div>
+          <button type="button" class="buy-btn" data-pkg="BUSINESS - 500GB" data-price="UGX 18,000">
+            🛒 Buy Plan &gt;
+          </button>
+        </div>
+
+        <div class="pkg-card theme-unlimited">
+          <div class="pkg-header">∞ UNLIMITED</div>
+          <div class="pkg-data">Unlimited</div>
+          <div class="pkg-sub">DATA</div>
+          <div class="price-pill">
+            <div class="price-main">UGX 30,000</div>
+            <div class="price-sub">PER MONTH</div>
+          </div>
+          <button type="button" class="buy-btn" data-pkg="UNLIMITED" data-price="UGX 30,000">
+            🛒 Buy Plan &gt;
+          </button>
+        </div>
+      </div>
+
+      <div class="highlights-bar">
+        <div class="hl-item">
+          <div>🌐</div>
+          <div class="hl-title">WIDE COVERAGE</div>
+          <div class="hl-desc">Connects you from anywhere</div>
+        </div>
+        <div class="hl-item">
+          <div>📱</div>
+          <div class="hl-title">MULTI-DEVICE</div>
+          <div class="hl-desc">Connect all your devices</div>
+        </div>
+        <div class="hl-item">
+          <div>🗓</div>
+          <div class="hl-title">LOW LATENCY</div>
+          <div class="hl-desc">Better for streaming, gaming and work</div>
+        </div>
+        <div class="hl-item">
+          <div>📊</div>
+          <div class="hl-title">RELIABLE</div>
+          <div class="hl-desc">Stable connection 24/7</div>
+        </div>
+        <div class="hl-item">
+          <div>🛡</div>
+          <div class="hl-title">FLEXIBLE PLANS</div>
+          <div class="hl-desc">Choose what suits you</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Customer Details -->
+    <section id="stage2Section" class="panel hidden">
+      <h3>Stage 2 – Customer &amp; Order Details</h3>
+      <p id="selectedSummary">Selected Package: -</p>
+      <form id="stage2Form">
+        <div class="field-group">
+          <label for="custName">Full Name</label>
+          <input id="custName" type="text" placeholder="Enter customer full name" required />
+        </div>
+        <div class="field-group">
+          <label for="custPhone">MTN MoMo / Phone Number</label>
+          <input id="custPhone" type="text" placeholder="e.g. 077... or +256..." required />
+        </div>
+        <div class="field-group">
+          <label for="custLocation">Location / Kit ID</label>
+          <input id="custLocation" type="text" placeholder="e.g. Kampala / Kit serial" required />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="backToStage1Btn" class="btn-ghost">&lt; Back to Packages</button>
+          <button type="submit" class="btn-gold">Continue to Payment &gt;</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Stage 3: Payment & Approval Status -->
+    <section id="stage3Section" class="panel hidden">
+      <h3>Stage 3 – MTN MoMo Payment &amp; Verification</h3>
+      <p id="paymentSummary">Complete payment and submit reference for verification.</p>
+      <form id="stage3Form">
+        <div class="field-group">
+          <label for="momoRef">MTN MoMo Transaction ID / Reference</label>
+          <input id="momoRef" type="text" placeholder="Enter MoMo transaction ID" required />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="backToStage2Btn" class="btn-ghost">&lt; Back</button>
+          <button type="submit" id="submitOrderBtn" class="btn-gold">Submit for Approval</button>
+        </div>
+      </form>
+      <div id="statusBox" class="status-box hidden"></div>
+    </section>
+  </div>
 
   <script>
-    const FLAT_RATE = 0.08;
-    const CDF_PER_USD = 2311.69;
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteCode = (urlParams.get("invite") || "").trim();
 
-    const COPY = {
-      en: {
-        pageTitle: "DRC Loans",
-        heading: "Fast Loans in DRC",
-        subtitle: "Pick your amount and term in Congolese Francs (FC) • 8% flat",
-        amountLabel: "Loan amount (FC)",
-        termLabel: "Repayment period",
-        kicker: "Estimated monthly installment",
-        principalLabel: "Loan amount",
-        interestLabel: "Interest (8% flat)",
-        totalLabel: "Total to repay",
-        submitBtn: "Continue →",
-        monthsShort: (m) => `${m} mo`,
-        monthsLong: (m) => `${m} months`,
-        perMonth: (m) => `per month × ${m} months`
-      },
-      fr: {
-        pageTitle: "Prêts RDC",
-        heading: "Prêts rapides en RDC",
-        subtitle: "Choisissez le montant et la durée en Francs Congolais (FC) • 8% fixe",
-        amountLabel: "Montant du prêt (FC)",
-        termLabel: "Durée de remboursement",
-        kicker: "Mensualité estimée",
-        principalLabel: "Montant demandé",
-        interestLabel: "Intérêt (8% fixe)",
-        totalLabel: "Total à rembourser",
-        submitBtn: "Continuer →",
-        monthsShort: (m) => `${m} mois`,
-        monthsLong: (m) => `${m} mois`,
-        perMonth: (m) => `par mois × ${m} mois`
+    function getActiveRef() {
+      const fromUrl = (urlParams.get("ref") || "").trim().toLowerCase();
+      if (fromUrl) {
+        sessionStorage.setItem("active_ref", fromUrl);
+        return fromUrl;
       }
-    };
-
-    let lang = new URLSearchParams(window.location.search).get("lang");
-    if (lang !== "en" && lang !== "fr") {
-      lang = localStorage.getItem("siteLang") === "fr" ? "fr" : "en";
-    }
-    localStorage.setItem("siteLang", lang);
-
-    const amountInput = document.getElementById("amount");
-    const rangeInput = document.getElementById("amount-range");
-    const monthsInput = document.getElementById("months");
-    const amountChips = Array.from(document.querySelectorAll(".chip"));
-    const termButtons = Array.from(document.querySelectorAll(".term-btn"));
-    const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
-
-    function fmtFC(val) {
-      const locale = lang === "fr" ? "fr-FR" : "en-US";
-      return `${Math.round(val).toLocaleString(locale)} FC`;
+      return (sessionStorage.getItem("active_ref") || "").trim().toLowerCase();
     }
 
-    function getState() {
-      const raw = parseFloat(amountInput.value);
-      const principal = Number.isFinite(raw) && raw > 0 ? raw : 0;
-      const months = Number(monthsInput.value) || 6;
-      const interest = principal * FLAT_RATE;
-      const total = principal + interest;
-      const installment = total / months;
-      return { principal, months, interest, total, installment };
+    const activeRef = getActiveRef();
+    const refBadge = document.getElementById("refBadge");
+    refBadge.textContent = activeRef ? `Ref: ${activeRef}` : "Ref: default";
+
+    let chosenPlan = { pkg: "", price: "" };
+    let customerData = { name: "", phone: "", location: "" };
+    let pollInterval = null;
+
+    const stage1Section = document.getElementById("stage1Section");
+    const stage2Section = document.getElementById("stage2Section");
+    const stage3Section = document.getElementById("stage3Section");
+
+    function showStage(num) {
+      stage1Section.classList.toggle("hidden", num !== 1);
+      stage2Section.classList.toggle("hidden", num !== 2);
+      stage3Section.classList.toggle("hidden", num !== 3);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function render() {
-      const t = COPY[lang];
-      const { principal, months, interest, total, installment } = getState();
+    document.getElementById("resetFlowBtn").addEventListener("click", () => showStage(1));
+    document.getElementById("backToStage1Btn").addEventListener("click", () => showStage(1));
+    document.getElementById("backToStage2Btn").addEventListener("click", () => showStage(2));
 
-      document.documentElement.lang = lang;
-      document.title = t.pageTitle;
-      document.getElementById("hero-title").textContent = t.heading;
-      document.getElementById("hero-subtitle").textContent = t.subtitle;
-      document.getElementById("amount-label").textContent = t.amountLabel;
-      document.getElementById("term-label").textContent = t.termLabel;
-      document.getElementById("summary-kicker").textContent = t.kicker;
-      document.getElementById("principal-label").textContent = t.principalLabel;
-      document.getElementById("interest-label").textContent = t.interestLabel;
-      document.getElementById("total-label").textContent = t.totalLabel;
-      document.getElementById("submit-btn").textContent = t.submitBtn;
-
-      document.getElementById("amount-readout").textContent = fmtFC(principal);
-      document.getElementById("term-readout").textContent = t.monthsLong(months);
-      document.getElementById("calc-installment").textContent = fmtFC(installment);
-      document.getElementById("installment-sub").textContent = t.perMonth(months);
-      document.getElementById("calc-principal").textContent = fmtFC(principal);
-      document.getElementById("calc-interest").textContent = fmtFC(interest);
-      document.getElementById("calc-total").textContent = fmtFC(total);
-
-      const usd = (total / CDF_PER_USD).toFixed(2);
-      document.getElementById("calc-usd").textContent =
-        `≈ ${lang === "fr" ? usd.replace(".", ",") : usd} USD`;
-
-      langButtons.forEach((b) => {
-        const active = b.dataset.lang === lang;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-
-      amountChips.forEach((c) => {
-        const val = Number(c.dataset.amount);
-        c.textContent = fmtFC(val);
-        c.classList.toggle("active", Math.round(principal) === val);
-      });
-
-      termButtons.forEach((b) => {
-        const m = Number(b.dataset.months);
-        b.textContent = t.monthsShort(m);
-        b.classList.toggle("active", m === months);
-      });
-    }
-
-    langButtons.forEach((btn) => {
+    document.querySelectorAll(".buy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        lang = btn.dataset.lang === "fr" ? "fr" : "en";
-        localStorage.setItem("siteLang", lang);
-        render();
+        chosenPlan = {
+          pkg: btn.dataset.pkg,
+          price: btn.dataset.price,
+        };
+        document.getElementById("selectedSummary").textContent =
+          `Selected Package: ${chosenPlan.pkg} (${chosenPlan.price}/month)`;
+        showStage(2);
       });
     });
 
-    amountInput.addEventListener("input", () => {
-      const clamped = Math.min(2000000, Math.max(20000, Number(amountInput.value) || 20000));
-      rangeInput.value = String(clamped);
-      render();
-    });
-
-    rangeInput.addEventListener("input", () => {
-      amountInput.value = rangeInput.value;
-      render();
-    });
-
-    amountChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        amountInput.value = chip.dataset.amount;
-        rangeInput.value = chip.dataset.amount;
-        render();
-      });
-    });
-
-    termButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        monthsInput.value = btn.dataset.months;
-        render();
-      });
-    });
-
-    document.getElementById("loan-form").addEventListener("submit", (e) => {
+    document.getElementById("stage2Form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const { principal, months, interest, total, installment } = getState();
-      const next = new URLSearchParams({
-        lang,
-        amount: String(Math.round(principal)),
-        months: String(months),
-        interest: String(Math.round(interest)),
-        total: String(Math.round(total)),
-        installment: String(Math.round(installment))
-      });
-      window.location.href = `details.html?${next.toString()}`;
+      customerData = {
+        name: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        location: document.getElementById("custLocation").value.trim(),
+      };
+      document.getElementById("paymentSummary").textContent =
+        `Package: ${chosenPlan.pkg} (${chosenPlan.price}) | Customer: ${customerData.name} (${customerData.phone})`;
+      showStage(3);
     });
 
-    render();
+    // Invite Claim Flow
+    const invitePanel = document.getElementById("invitePanel");
+    const inviteStatusText = document.getElementById("inviteStatusText");
+    const registerForm = document.getElementById("registerPromoterForm");
+    const registerBtn = document.getElementById("registerBtn");
+    const registerResult = document.getElementById("registerResult");
+
+    document.getElementById("closeInviteBtn").addEventListener("click", () => {
+      invitePanel.classList.add("hidden");
+    });
+
+    if (inviteCode) {
+      invitePanel.classList.remove("hidden");
+      (async () => {
+        try {
+          const res = await fetch(`/api/invite-status?code=${encodeURIComponent(inviteCode)}`);
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            inviteStatusText.textContent = data.error || "Invalid invite code.";
+            registerBtn.disabled = true;
+            return;
+          }
+          if (data.invite.used) {
+            inviteStatusText.textContent =
+              `This invite has already been claimed (Promoter: ${data.invite.promoter_id || "connected"}).`;
+            registerBtn.disabled = true;
+          } else {
+            inviteStatusText.textContent = `Invite code ${data.invite.code} is valid. Connect your bot below:`;
+          }
+        } catch (err) {
+          inviteStatusText.textContent = "Failed to check invite status.";
+        }
+      })();
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        registerBtn.disabled = true;
+        registerResult.classList.remove("hidden");
+        registerResult.textContent = "Registering promoter and setting webhook...";
+
+        try {
+          const res = await fetch("/api/register-promoter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              inviteCode,
+              botToken: document.getElementById("regBotToken").value.trim(),
+              chatId: document.getElementById("regChatId").value.trim(),
+              customSlug: document.getElementById("regCustomSlug").value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            registerResult.textContent = `Error: ${data.error || "Registration failed"}`;
+            registerBtn.disabled = false;
+            return;
+          }
+          sessionStorage.setItem("active_ref", data.promoterId);
+          refBadge.textContent = `Ref: ${data.promoterId}`;
+          registerResult.textContent =
+            `Connected! Promoter ID: ${data.promoterId}\nShare Link: ${data.shareUrl}`;
+        } catch (err) {
+          registerResult.textContent = "Network error registering promoter.";
+          registerBtn.disabled = false;
+        }
+      });
+    }
+
+    // Stage 3 Submission + Status Polling
+    const statusBox = document.getElementById("statusBox");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
+
+    function startPolling(submissionId) {
+      if (pollInterval) clearInterval(pollInterval);
+
+      const pollOnce = async () => {
+        try {
+          const res = await fetch(`/api/submission-status/${encodeURIComponent(submissionId)}`);
+          const data = await res.json();
+          if (!res.ok || !data.ok) return;
+
+          const sub = data.submission;
+          statusBox.textContent =
+            `Submission ID: ${sub.submission_id}\nRouted To: ${sub.promoter_id}\nStatus: ${sub.status.toUpperCase()}`;
+
+          if (sub.status !== "pending") {
+            clearInterval(pollInterval);
+          }
+        } catch (_) {}
+      };
+
+      pollOnce();
+      pollInterval = setInterval(pollOnce, 2500);
+    }
+
+    document.getElementById("stage3Form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitOrderBtn.disabled = true;
+      statusBox.classList.remove("hidden");
+      statusBox.textContent = "Sending order to Telegram...";
+
+      const payload = {
+        package: chosenPlan.pkg,
+        price: chosenPlan.price,
+        name: customerData.name,
+        phone: customerData.phone,
+        location: customerData.location,
+        momoRef: document.getElementById("momoRef").value.trim(),
+      };
+
+      try {
+        const res = await fetch("/api/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ref: getActiveRef(),
+            step: "momo_payment_verification",
+            payload,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          statusBox.textContent = `Error: ${data.error || "Could not submit order."}`;
+          submitOrderBtn.disabled = false;
+          return;
+        }
+
+        statusBox.textContent =
+          `Submission ID: ${data.submissionId}\nRouted To: ${data.promoterId}\nStatus: PENDING (waiting for Telegram Accept/Reject)`;
+        startPolling(data.submissionId);
+      } catch (err) {
+        statusBox.textContent = "Network error submitting order.";
+      } finally {
+        submitOrderBtn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>

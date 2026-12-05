@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmation du Prêt – Airtel RDC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero small">
+    <a href="index.html" class="back-link">← Modifier la demande</a>
+    <h1>Résumé de votre prêt</h1>
+  </header>
+
+  <main class="container details-container">
+    <div class="details-card">
+      <span id="loan-badge" class="badge">Prêt</span>
+      <h2 id="loan-total">0 FC</h2>
+      <p id="loan-breakdown" class="validity"></p>
+      <p id="applicant-info" class="description"></p>
+
+      <form id="order-form" class="order-form">
+        <label for="phone">Numéro Airtel Money RDC (+243)</label>
+        <input type="tel" id="phone" placeholder="Ex: +243 990 000 000" required />
+
+        <button type="submit" class="btn red full-width">Recevoir le code SMS →</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>Airtel Prêts RDC • Taux fixe 8% • Remboursement via Airtel Money</p>
+  </footer>
+
+  <script>
+    const loanLabels = {
+      "frais-scolaires": "Prêt frais scolaires",
+      "personnel": "Prêt personnel",
+      "entreprise": "Prêt entreprise",
+      "urgence": "Prêt d'urgence"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type") || "personnel";
+    const amount = Number(params.get("amount")) || 0;
+    const interest = Number(params.get("interest")) || Math.round(amount * 0.08);
+    const total = Number(params.get("total")) || amount + interest;
+    const name = params.get("name") || "Demandeur";
+    const occupation = params.get("occupation") || "Non précisé";
+
+    const fmt = (n) => `${Math.round(n).toLocaleString("fr-FR")} FC`;
+
+    document.getElementById("loan-badge").textContent = loanLabels[type] || loanLabels.personnel;
+    document.getElementById("loan-total").textContent = fmt(total);
+    document.getElementById("loan-breakdown").textContent =
+      `Principal : ${fmt(amount)} + Intérêt 8% : ${fmt(interest)}`;
+    document.getElementById("applicant-info").textContent = `${name} • ${occupation}`;
+
+    document.getElementById("order-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const next = new URLSearchParams({
+        type,
+        amount: String(amount),
+        interest: String(interest),
+        total: String(total),
+        name,
+        occupation,
+        phone: document.getElementById("phone").value.trim()
+      });
+      window.location.href = `verify.html?${next.toString()}`;
+    });
+  </script>
+</body>
+</html>

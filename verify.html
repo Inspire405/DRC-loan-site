@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vérification SMS – Airtel Prêts RDC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero small">
+    <a id="back-details" href="details.html" class="back-link">← Retour au résumé</a>
+    <h1>Vérification par SMS</h1>
+  </header>
+
+  <main class="container details-container">
+    <div class="details-card">
+      <span id="verify-plan" class="badge">Prêt</span>
+      <h2>Code de vérification</h2>
+      <p class="description">
+        Entrez le code à 4 chiffres reçu par SMS au
+        <strong id="verify-phone">+243 ...</strong>.
+      </p>
+
+      <form id="verify-form" class="order-form">
+        <div class="otp-row" role="group" aria-label="Code SMS à 4 chiffres">
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Chiffre 1" required />
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 2" required />
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 3" required />
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Chiffre 4" required />
+        </div>
+
+        <button type="submit" class="btn red full-width">Confirmer le code</button>
+      </form>
+
+      <button type="button" id="resend-btn" class="link-btn">Renvoyer le code</button>
+      <p id="verify-msg" class="hidden"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Airtel Prêts RDC • Taux fixe 8% • Remboursement via Airtel Money</p>
+  </footer>
+
+  <script>
+    const loanLabels = {
+      "frais-scolaires": "Prêt frais scolaires",
+      "personnel": "Prêt personnel",
+      "entreprise": "Prêt entreprise",
+      "urgence": "Prêt d'urgence"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type") || "personnel";
+    const total = Number(params.get("total")) || 0;
+    const name = params.get("name") || "Demandeur";
+    const phone = params.get("phone") || "+243";
+    const label = `${loanLabels[type] || loanLabels.personnel} • ${total.toLocaleString("fr-FR")} FC`;
+
+    document.getElementById("verify-plan").textContent = label;
+    document.getElementById("verify-phone").textContent = phone;
+    document.getElementById("back-details").href = `details.html?${params.toString()}`;
+
+    const boxes = Array.from(document.querySelectorAll(".otp-box"));
+    boxes[0].focus();
+
+    boxes.forEach((box, i) => {
+      box.addEventListener("input", () => {
+        const digit = box.value.replace(/\D/g, "").slice(-1);
+        box.value = digit;
+        if (digit && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && i > 0) {
+          boxes[i - 1].focus();
+        }
+      });
+
+      box.addEventListener("paste", (e) => {
+        const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 4);
+        if (!digits) return;
+        e.preventDefault();
+        digits.split("").forEach((d, idx) => {
+          if (boxes[idx]) boxes[idx].value = d;
+        });
+        boxes[Math.min(digits.length, boxes.length - 1)].focus();
+      });
+    });
+
+    const msg = document.getElementById("verify-msg");
+
+    document.getElementById("verify-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = boxes.map((b) => b.value).join("");
+      if (code.length < 4) return;
+      msg.textContent = `Code (${code}) validé pour ${name} — ${label} sur ${phone}.`;
+      msg.classList.remove("hidden");
+    });
+
+    document.getElementById("resend-btn").addEventListener("click", () => {
+      msg.textContent = `Nouveau code SMS envoyé au ${phone}.`;
+      msg.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

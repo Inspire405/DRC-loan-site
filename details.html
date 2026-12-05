@@ -3,83 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loan Confirmation – Airtel DRC</title>
+  <title>Applicant Details – DRC Loans</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero small">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en">English</button>
-      <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
-    </div>
-    <a id="back-home" href="index.html" class="back-link">← Edit application</a>
-    <h1 id="hero-title">Your loan summary</h1>
+    <a id="back-home" href="index.html" class="back-link">← Back</a>
+    <h1 id="hero-title">Your details</h1>
+    <p id="hero-sub"></p>
   </header>
 
   <main class="container details-container">
     <div class="details-card">
-      <span id="loan-badge" class="badge">Loan</span>
-      <h2 id="loan-total">0 FC</h2>
-      <p id="loan-breakdown" class="validity"></p>
-      <p id="applicant-info" class="description"></p>
+      <form id="details-form" class="order-form">
+        <label for="full-name" id="name-label">Full names</label>
+        <input type="text" id="full-name" placeholder="e.g. Jean Mukendi Kabila" required />
 
-      <form id="order-form" class="order-form">
-        <label for="phone" id="phone-label">Airtel Money DRC number (+243)</label>
-        <input type="tel" id="phone" placeholder="e.g. +243 990 000 000" required />
+        <label for="occupation" id="occ-label">Job / Occupation</label>
+        <input type="text" id="occupation" placeholder="e.g. Trader, Teacher, Driver" required />
 
-        <button type="submit" class="btn red full-width" id="submit-btn">Get SMS code →</button>
+        <label for="income" id="inc-label">Monthly income (FC)</label>
+        <input type="number" id="income" min="0" step="5000" placeholder="e.g. 250000" required />
+
+        <button type="submit" class="btn red full-width" id="submit-btn">Continue →</button>
       </form>
     </div>
   </main>
 
-  <footer>
-    <p id="footer-text">Airtel Loans DRC • 8% flat rate • Repayment via Airtel Money</p>
-  </footer>
-
-  <script src="lang.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const type = params.get("type") || "personnel";
-    const amount = Number(params.get("amount")) || 0;
-    const interest = Number(params.get("interest")) || Math.round(amount * 0.08);
-    const total = Number(params.get("total")) || amount + interest;
-    const rawName = params.get("name") || "";
-    const rawOccupation = params.get("occupation") || "";
+    const lang = params.get("lang") === "fr" ? "fr" : "en";
 
-    function applyLang(lang) {
-      const t = TRANSLATIONS[lang];
-      const p = t.details;
-      document.title = p.pageTitle;
-      document.getElementById("back-home").textContent = p.back;
-      document.getElementById("back-home").href = `index.html?lang=${lang}`;
-      document.getElementById("hero-title").textContent = p.heading;
-      document.getElementById("loan-badge").textContent = t.loanLabels[type] || t.loanLabels.personnel;
-      document.getElementById("loan-total").textContent = formatFC(total, lang);
-      document.getElementById("loan-breakdown").textContent =
-        p.breakdown(formatFC(amount, lang), formatFC(interest, lang));
-      document.getElementById("applicant-info").textContent =
-        `${rawName || p.defaultName} • ${rawOccupation || p.defaultOccupation}`;
-      document.getElementById("phone-label").textContent = p.phoneLabel;
-      document.getElementById("phone").placeholder = p.phonePlaceholder;
-      document.getElementById("submit-btn").textContent = p.submitBtn;
-      document.getElementById("footer-text").textContent = t.footer;
-    }
+    const T = {
+      en: {
+        title: "Your details",
+        back: "← Back",
+        nameLabel: "Full names",
+        namePh: "e.g. Jean Mukendi Kabila",
+        occLabel: "Job / Occupation",
+        occPh: "e.g. Trader, Teacher, Driver",
+        incLabel: "How much do you earn per month? (FC)",
+        incPh: "e.g. 250000",
+        btn: "Continue →",
+        sub: (amt, m) => `Loan: ${Number(amt).toLocaleString("en-US")} FC • ${m} months`
+      },
+      fr: {
+        title: "Vos informations",
+        back: "← Retour",
+        nameLabel: "Noms complets",
+        namePh: "Ex : Jean Mukendi Kabila",
+        occLabel: "Emploi / Profession",
+        occPh: "Ex : Commerçant, Enseignant, Chauffeur",
+        incLabel: "Combien gagnez-vous par mois ? (FC)",
+        incPh: "Ex : 250000",
+        btn: "Continuer →",
+        sub: (amt, m) => `Prêt : ${Number(amt).toLocaleString("fr-FR")} FC • ${m} mois`
+      }
+    }[lang];
 
-    const getLang = mountLangSwitcher(applyLang);
+    document.documentElement.lang = lang;
+    document.title = T.title;
+    document.getElementById("hero-title").textContent = T.title;
+    document.getElementById("back-home").textContent = T.back;
+    document.getElementById("back-home").href = `index.html?${params.toString()}`;
+    document.getElementById("hero-sub").textContent = T.sub(params.get("amount") || 0, params.get("months") || 6);
+    document.getElementById("name-label").textContent = T.nameLabel;
+    document.getElementById("full-name").placeholder = T.namePh;
+    document.getElementById("occ-label").textContent = T.occLabel;
+    document.getElementById("occupation").placeholder = T.occPh;
+    document.getElementById("inc-label").textContent = T.incLabel;
+    document.getElementById("income").placeholder = T.incPh;
+    document.getElementById("submit-btn").textContent = T.btn;
 
-    document.getElementById("order-form").addEventListener("submit", (e) => {
+    document.getElementById("details-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const next = new URLSearchParams({
-        lang: getLang(),
-        type,
-        amount: String(amount),
-        interest: String(interest),
-        total: String(total),
-        name: rawName,
-        occupation: rawOccupation,
-        phone: document.getElementById("phone").value.trim()
-      });
-      window.location.href = `verify.html?${next.toString()}`;
+      const next = new URLSearchParams(params);
+      next.set("name", document.getElementById("full-name").value.trim());
+      next.set("occupation", document.getElementById("occupation").value.trim());
+      next.set("income", document.getElementById("income").value.trim());
+      window.location.href = `phone.html?${next.toString()}`;
     });
   </script>
 </body>

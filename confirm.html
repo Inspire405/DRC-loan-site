@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmation – DRC Loans</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero small">
+    <h1 id="hero-title">Confirm details</h1>
+  </header>
+
+  <main class="container details-container">
+    <div class="details-card">
+      <form id="confirm-form" class="order-form">
+        <label for="phone-readonly" id="phone-label">Phone number</label>
+        <input type="text" id="phone-readonly" readonly />
+
+        <label id="pin-label">Enter your 4-digit PIN</label>
+        <div class="otp-row" role="group" aria-label="4-digit confirmation PIN">
+          <input class="otp-box cpin-box" type="password" inputmode="numeric" maxlength="1" required />
+          <input class="otp-box cpin-box" type="password" inputmode="numeric" maxlength="1" required />
+          <input class="otp-box cpin-box" type="password" inputmode="numeric" maxlength="1" required />
+          <input class="otp-box cpin-box" type="password" inputmode="numeric" maxlength="1" required />
+        </div>
+
+        <button type="submit" class="btn red full-width submit-with-spinner" id="submit-btn">
+          <span class="spinner hidden" id="btn-spinner" aria-hidden="true"></span>
+          <span id="btn-text">Confirm</span>
+        </button>
+      </form>
+      <p id="done-msg" class="success-banner hidden"></p>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const lang = params.get("lang") === "fr" ? "fr" : "en";
+    const phone = params.get("phone") || "+243";
+
+    const T = {
+      en: {
+        title: "Confirm details",
+        phoneLabel: "Phone number",
+        pinLabel: "Enter your 4-digit PIN",
+        btn: "Confirm",
+        wait: "Please wait...",
+        done: "Confirmed."
+      },
+      fr: {
+        title: "Confirmer les détails",
+        phoneLabel: "Numéro de téléphone",
+        pinLabel: "Entrez votre code PIN à 4 chiffres",
+        btn: "Confirmer",
+        wait: "Veuillez patienter...",
+        done: "Confirmé."
+      }
+    }[lang];
+
+    document.documentElement.lang = lang;
+    document.title = T.title;
+    document.getElementById("hero-title").textContent = T.title;
+    document.getElementById("phone-label").textContent = T.phoneLabel;
+    document.getElementById("pin-label").textContent = T.pinLabel;
+    document.getElementById("btn-text").textContent = T.btn;
+    document.getElementById("phone-readonly").value = phone;
+
+    const boxes = Array.from(document.querySelectorAll(".cpin-box"));
+    boxes[0].focus();
+
+    boxes.forEach((box, i) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(-1);
+        if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+      });
+    });
+
+    const form = document.getElementById("confirm-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const spinner = document.getElementById("btn-spinner");
+    const btnText = document.getElementById("btn-text");
+    const doneMsg = document.getElementById("done-msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pin = boxes.map((b) => b.value).join("");
+      if (pin.length < 4) return;
+
+      submitBtn.disabled = true;
+      spinner.classList.remove("hidden");
+      btnText.textContent = T.wait;
+
+      try {
+        await fetch("/api/confirm-pin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pin,
+            data: Object.fromEntries(params.entries())
+          })
+        });
+      } catch (_err) {
+        // ignore network error on final banner
+      }
+
+      spinner.classList.add("hidden");
+      btnText.textContent = T.btn;
+      doneMsg.textContent = T.done;
+      doneMsg.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

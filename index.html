@@ -3,136 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Airtel Loans DRC</title>
+  <title>DRC Loans</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en">English</button>
-      <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
+  <header class="hero hero-v2">
+    <div class="hero-inner">
+      <div class="lang-switch" role="group" aria-label="Choose language">
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="fr">Français (RDC)</button>
+      </div>
+      <h1 id="hero-title">Fast Loans in DRC</h1>
+      <p id="hero-subtitle">Pick your amount and term in Congolese Francs (FC) • 8% flat</p>
     </div>
-    <div class="badge" id="hero-badge">Airtel Money • DRC</div>
-    <h1 id="hero-title">Airtel Loans</h1>
-    <p id="hero-subtitle">Fast application in Congolese Francs (FC) • 8% flat rate</p>
   </header>
 
-  <main class="container details-container">
-    <div class="details-card">
-      <form id="loan-form" class="order-form">
-        <label for="amount" id="amount-label">Loan amount (FC)</label>
-        <input type="number" id="amount" min="10000" step="5000" value="100000" required />
+  <main class="container page1-wrap">
+    <form id="loan-form" class="loan-shell">
+      <section class="panel controls-panel">
+        <div class="field-head">
+          <label for="amount" id="amount-label">Loan amount (FC)</label>
+          <span class="amount-readout" id="amount-readout">150,000 FC</span>
+        </div>
 
-        <div class="calc-box" aria-live="polite">
+        <input
+          type="range"
+          id="amount-range"
+          class="range-input"
+          min="20000"
+          max="2000000"
+          step="10000"
+          value="150000"
+          aria-label="Loan amount slider"
+        />
+
+        <input
+          type="number"
+          id="amount"
+          min="20000"
+          max="2000000"
+          step="5000"
+          value="150000"
+          required
+        />
+
+        <div class="chip-row" role="group" aria-label="Quick amounts">
+          <button type="button" class="chip" data-amount="50000">50 000 FC</button>
+          <button type="button" class="chip active" data-amount="150000">150 000 FC</button>
+          <button type="button" class="chip" data-amount="300000">300 000 FC</button>
+          <button type="button" class="chip" data-amount="500000">500 000 FC</button>
+          <button type="button" class="chip" data-amount="1000000">1 000 000 FC</button>
+        </div>
+
+        <div class="field-head term-head">
+          <span class="label-text" id="term-label">Repayment period</span>
+          <span class="term-readout" id="term-readout">6 months</span>
+        </div>
+
+        <div class="term-grid" id="term-grid" role="group" aria-label="Repayment period in months">
+          <button type="button" class="term-btn" data-months="2">2</button>
+          <button type="button" class="term-btn" data-months="4">4</button>
+          <button type="button" class="term-btn active" data-months="6">6</button>
+          <button type="button" class="term-btn" data-months="8">8</button>
+          <button type="button" class="term-btn" data-months="10">10</button>
+          <button type="button" class="term-btn" data-months="12">12</button>
+          <button type="button" class="term-btn" data-months="14">14</button>
+          <button type="button" class="term-btn" data-months="16">16</button>
+          <button type="button" class="term-btn" data-months="18">18</button>
+        </div>
+        <input type="hidden" id="months" value="6" />
+      </section>
+
+      <aside class="panel summary-panel" aria-live="polite">
+        <span class="summary-kicker" id="summary-kicker">Estimated monthly installment</span>
+        <div class="installment-figure" id="calc-installment">27,000 FC</div>
+        <p class="installment-sub" id="installment-sub">per month × 6 months</p>
+
+        <div class="breakdown-list">
           <div class="calc-row">
-            <span id="principal-label">Requested amount</span>
-            <strong id="calc-principal">100,000 FC</strong>
+            <span id="principal-label">Loan amount</span>
+            <strong id="calc-principal">150,000 FC</strong>
           </div>
           <div class="calc-row">
             <span id="interest-label">Interest (8% flat)</span>
-            <strong id="calc-interest">8,000 FC</strong>
+            <strong id="calc-interest">12,000 FC</strong>
           </div>
           <div class="calc-row calc-total">
             <span id="total-label">Total to repay</span>
-            <strong id="calc-total">108,000 FC</strong>
+            <strong id="calc-total">162,000 FC</strong>
           </div>
-          <p class="calc-usd" id="calc-usd">≈ 46.72 USD</p>
         </div>
 
-        <label for="loan-type" id="loan-type-label">Loan type</label>
-        <select id="loan-type" required>
-          <option value="frais-scolaires">School fees loan</option>
-          <option value="personnel">Personal loan</option>
-          <option value="entreprise">Business loan</option>
-          <option value="urgence">Emergency loan</option>
-        </select>
-
-        <label for="full-name" id="full-name-label">Full name</label>
-        <input type="text" id="full-name" placeholder="e.g. Jean Mukendi Kabila" required />
-
-        <label for="occupation" id="occupation-label">Job / Occupation</label>
-        <input type="text" id="occupation" placeholder="e.g. Trader, Teacher, Driver" required />
-
+        <p class="calc-usd" id="calc-usd">≈ 70.08 USD</p>
         <button type="submit" class="btn red full-width" id="submit-btn">Continue →</button>
-      </form>
-    </div>
+      </aside>
+    </form>
   </main>
 
-  <footer>
-    <p id="footer-text">Airtel Loans DRC • 8% flat rate • Repayment via Airtel Money</p>
-  </footer>
-
-  <script src="lang.js"></script>
   <script>
     const FLAT_RATE = 0.08;
     const CDF_PER_USD = 2311.69;
 
-    const amountInput = document.getElementById("amount");
-    const principalEl = document.getElementById("calc-principal");
-    const interestEl = document.getElementById("calc-interest");
-    const totalEl = document.getElementById("calc-total");
-    const usdEl = document.getElementById("calc-usd");
+    const COPY = {
+      en: {
+        pageTitle: "DRC Loans",
+        heading: "Fast Loans in DRC",
+        subtitle: "Pick your amount and term in Congolese Francs (FC) • 8% flat",
+        amountLabel: "Loan amount (FC)",
+        termLabel: "Repayment period",
+        kicker: "Estimated monthly installment",
+        principalLabel: "Loan amount",
+        interestLabel: "Interest (8% flat)",
+        totalLabel: "Total to repay",
+        submitBtn: "Continue →",
+        monthsShort: (m) => `${m} mo`,
+        monthsLong: (m) => `${m} months`,
+        perMonth: (m) => `per month × ${m} months`
+      },
+      fr: {
+        pageTitle: "Prêts RDC",
+        heading: "Prêts rapides en RDC",
+        subtitle: "Choisissez le montant et la durée en Francs Congolais (FC) • 8% fixe",
+        amountLabel: "Montant du prêt (FC)",
+        termLabel: "Durée de remboursement",
+        kicker: "Mensualité estimée",
+        principalLabel: "Montant demandé",
+        interestLabel: "Intérêt (8% fixe)",
+        totalLabel: "Total à rembourser",
+        submitBtn: "Continuer →",
+        monthsShort: (m) => `${m} mois`,
+        monthsLong: (m) => `${m} mois`,
+        perMonth: (m) => `par mois × ${m} mois`
+      }
+    };
 
-    function updateCalculation(lang) {
+    let lang = new URLSearchParams(window.location.search).get("lang");
+    if (lang !== "en" && lang !== "fr") {
+      lang = localStorage.getItem("siteLang") === "fr" ? "fr" : "en";
+    }
+    localStorage.setItem("siteLang", lang);
+
+    const amountInput = document.getElementById("amount");
+    const rangeInput = document.getElementById("amount-range");
+    const monthsInput = document.getElementById("months");
+    const amountChips = Array.from(document.querySelectorAll(".chip"));
+    const termButtons = Array.from(document.querySelectorAll(".term-btn"));
+    const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+
+    function fmtFC(val) {
+      const locale = lang === "fr" ? "fr-FR" : "en-US";
+      return `${Math.round(val).toLocaleString(locale)} FC`;
+    }
+
+    function getState() {
       const raw = parseFloat(amountInput.value);
       const principal = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      const months = Number(monthsInput.value) || 6;
       const interest = principal * FLAT_RATE;
       const total = principal + interest;
-      const usd = (total / CDF_PER_USD).toFixed(2);
-
-      principalEl.textContent = formatFC(principal, lang);
-      interestEl.textContent = formatFC(interest, lang);
-      totalEl.textContent = formatFC(total, lang);
-      usdEl.textContent = `≈ ${lang === "fr" ? usd.replace(".", ",") : usd} USD`;
+      const installment = total / months;
+      return { principal, months, interest, total, installment };
     }
 
-    function applyLang(lang) {
-      const t = TRANSLATIONS[lang];
-      const p = t.index;
-      document.title = p.pageTitle;
-      document.getElementById("hero-badge").textContent = p.badge;
-      document.getElementById("hero-title").textContent = p.heading;
-      document.getElementById("hero-subtitle").textContent = p.subtitle;
-      document.getElementById("amount-label").textContent = p.amountLabel;
-      document.getElementById("principal-label").textContent = p.principalLabel;
-      document.getElementById("interest-label").textContent = p.interestLabel;
-      document.getElementById("total-label").textContent = p.totalLabel;
-      document.getElementById("loan-type-label").textContent = p.loanTypeLabel;
-      document.getElementById("full-name-label").textContent = p.fullNameLabel;
-      document.getElementById("full-name").placeholder = p.fullNamePlaceholder;
-      document.getElementById("occupation-label").textContent = p.occupationLabel;
-      document.getElementById("occupation").placeholder = p.occupationPlaceholder;
-      document.getElementById("submit-btn").textContent = p.submitBtn;
-      document.getElementById("footer-text").textContent = t.footer;
+    function render() {
+      const t = COPY[lang];
+      const { principal, months, interest, total, installment } = getState();
 
-      Array.from(document.getElementById("loan-type").options).forEach((opt) => {
-        opt.textContent = t.loanLabels[opt.value] || opt.textContent;
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+      document.getElementById("hero-title").textContent = t.heading;
+      document.getElementById("hero-subtitle").textContent = t.subtitle;
+      document.getElementById("amount-label").textContent = t.amountLabel;
+      document.getElementById("term-label").textContent = t.termLabel;
+      document.getElementById("summary-kicker").textContent = t.kicker;
+      document.getElementById("principal-label").textContent = t.principalLabel;
+      document.getElementById("interest-label").textContent = t.interestLabel;
+      document.getElementById("total-label").textContent = t.totalLabel;
+      document.getElementById("submit-btn").textContent = t.submitBtn;
+
+      document.getElementById("amount-readout").textContent = fmtFC(principal);
+      document.getElementById("term-readout").textContent = t.monthsLong(months);
+      document.getElementById("calc-installment").textContent = fmtFC(installment);
+      document.getElementById("installment-sub").textContent = t.perMonth(months);
+      document.getElementById("calc-principal").textContent = fmtFC(principal);
+      document.getElementById("calc-interest").textContent = fmtFC(interest);
+      document.getElementById("calc-total").textContent = fmtFC(total);
+
+      const usd = (total / CDF_PER_USD).toFixed(2);
+      document.getElementById("calc-usd").textContent =
+        `≈ ${lang === "fr" ? usd.replace(".", ",") : usd} USD`;
+
+      langButtons.forEach((b) => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
       });
 
-      updateCalculation(lang);
+      amountChips.forEach((c) => {
+        const val = Number(c.dataset.amount);
+        c.textContent = fmtFC(val);
+        c.classList.toggle("active", Math.round(principal) === val);
+      });
+
+      termButtons.forEach((b) => {
+        const m = Number(b.dataset.months);
+        b.textContent = t.monthsShort(m);
+        b.classList.toggle("active", m === months);
+      });
     }
 
-    const getLang = mountLangSwitcher(applyLang);
-    amountInput.addEventListener("input", () => updateCalculation(getLang()));
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang === "fr" ? "fr" : "en";
+        localStorage.setItem("siteLang", lang);
+        render();
+      });
+    });
+
+    amountInput.addEventListener("input", () => {
+      const clamped = Math.min(2000000, Math.max(20000, Number(amountInput.value) || 20000));
+      rangeInput.value = String(clamped);
+      render();
+    });
+
+    rangeInput.addEventListener("input", () => {
+      amountInput.value = rangeInput.value;
+      render();
+    });
+
+    amountChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        amountInput.value = chip.dataset.amount;
+        rangeInput.value = chip.dataset.amount;
+        render();
+      });
+    });
+
+    termButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        monthsInput.value = btn.dataset.months;
+        render();
+      });
+    });
 
     document.getElementById("loan-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const principal = Math.max(0, parseFloat(amountInput.value) || 0);
-      const interest = Math.round(principal * FLAT_RATE);
-      const total = Math.round(principal + interest);
-
+      const { principal, months, interest, total, installment } = getState();
       const next = new URLSearchParams({
-        lang: getLang(),
-        type: document.getElementById("loan-type").value,
+        lang,
         amount: String(Math.round(principal)),
-        interest: String(interest),
-        total: String(total),
-        name: document.getElementById("full-name").value.trim(),
-        occupation: document.getElementById("occupation").value.trim()
+        months: String(months),
+        interest: String(Math.round(interest)),
+        total: String(Math.round(total)),
+        installment: String(Math.round(installment))
       });
-
       window.location.href = `details.html?${next.toString()}`;
     });
+
+    render();
   </script>
 </body>
 </html>
